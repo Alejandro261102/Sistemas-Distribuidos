@@ -1,0 +1,32 @@
+<html>
+<head>
+    <title>Proxy Inverso Distribuido</title>
+</head>
+<body>
+<script>
+    // Función para realizar peticiones GET asíncronas
+    function get(req, callback) {
+        const xhr = new XMLHttpRequest();
+        // Abrir la petición: Método, URL, Asíncrona (true)
+        xhr.open('GET', req, true);
+
+        // Definir la función a ejecutar cuando la respuesta esté cargada
+        xhr.onload = function() {
+            // Invocar el callback con el estado HTTP y la respuesta si existe
+            if (callback != null) {
+                callback(xhr.status, xhr.response);
+            }
+        };
+
+        // Enviar la petición
+        xhr.send();
+    }
+</script>
+
+<h1>Prueba de Suma a través de Proxy</h1>
+<p>Haz clic para invocar el método web "suma" a través del proxy inverso (puertos 80/443).</p>
+
+<button onclick="get('/suma?a=1&b=2&c=3', function(status, response){alert('Status: ' + status + '\nResultado: ' + response);})">Aceptar</button>
+
+</body>
+</html>
